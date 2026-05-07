@@ -3,11 +3,12 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
-import { ChevronDown, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { memo, useCallback } from 'react';
 
 import { FunnelStepFiltersEditor } from '@/app/(protected)/dashboard/[dashboardId]/(dashboard)/funnels/FunnelStepFiltersEditor';
+import { PlusMinusToggle } from '@/components/icons';
 import { AccordionContent, AccordionItem } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -110,7 +111,7 @@ function FunnelStepAccordionItemComponent({
                 {filterCountText}
               </Badge>
 
-              <ChevronDown className='text-muted-foreground size-4 transition-transform duration-150 group-data-[state=open]/item:rotate-180' />
+              <PlusMinusToggle className='text-muted-foreground size-4' />
             </div>
           </div>
 
