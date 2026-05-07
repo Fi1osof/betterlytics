@@ -165,7 +165,7 @@ function FunnelStepAccordionItemComponent({
           <X className='size-3' />
         </Button>
 
-        <AccordionContent className='bg-muted/10 border-t px-3 py-3'>
+        <AccordionContent className='bg-muted/10 border-t px-3 py-3 [&_[data-slot=scroll-area]]:max-h-[25vh]'>
           <QueryFiltersSelectorContent
             initialFilters={step.filters}
             filters={localQueryFilters}
