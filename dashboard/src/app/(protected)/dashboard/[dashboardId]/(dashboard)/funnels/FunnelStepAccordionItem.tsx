@@ -155,6 +155,7 @@ function FunnelStepAccordionItemComponent({
             onRequestRemoval(step.id);
           }}
           aria-label={t('aria.deleteStep', { index: index + 1 })}
+          title={t('tooltip.deleteStep')}
           className={cn(
             'cursor-pointer',
             'absolute top-0 right-0 z-10 size-5 -translate-y-1/2 translate-x-1/2 rounded-full opacity-0 transition-opacity duration-150',

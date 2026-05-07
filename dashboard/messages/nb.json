@@ -2451,6 +2451,9 @@
         "aria": {
           "deleteStep": "Slett trinn {index}",
           "toggleStep": "Vis/skjul trinn {index}"
+        },
+        "tooltip": {
+          "deleteStep": "Slett dette trakttrinnet"
         }
       },
       "edit": {

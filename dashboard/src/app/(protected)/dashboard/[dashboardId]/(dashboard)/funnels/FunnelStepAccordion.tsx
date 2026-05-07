@@ -9,6 +9,7 @@ import {
   closestCenter,
   useDndMonitor,
   type DragEndEvent,
+  type DragStartEvent,
 } from '@dnd-kit/core';
 import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import { SortableContext, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
@@ -77,13 +78,25 @@ export function FunnelStepAccordion({
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
-  const handleDragStart = useCallback(() => {
+  // Snapshot the dragged item's open state so we can restore it after drop/cancel.
+  const draggedItemPriorOpenRef = useRef<{ id: string; wasOpen: boolean } | null>(null);
+
+  const restoreDraggedOpenState = useCallback(() => {
+    const snapshot = draggedItemPriorOpenRef.current;
+    draggedItemPriorOpenRef.current = null;
+    if (snapshot?.wasOpen) {
+      setOpenStepIds((prev) => (prev.includes(snapshot.id) ? prev : [...prev, snapshot.id]));
+    }
+  }, []);
+
+  const handleDragStart = useCallback((event: DragStartEvent) => {
     isDraggingRef.current = true;
-    // v1: behaviour B (drag-the-whole-card). Behaviour A (auto-collapse on drag-start)
-    // plumbing intentionally left commented for next-iteration activation:
-    //   const preDragOpenIds = openStepIds;
-    //   setOpenStepIds((prev) => prev.filter((id) => id !== active.id));
-    //   preDragOpenIdsRef.current = preDragOpenIds;
+    const id = String(event.active.id);
+    setOpenStepIds((prev) => {
+      const wasOpen = prev.includes(id);
+      draggedItemPriorOpenRef.current = { id, wasOpen };
+      return wasOpen ? prev.filter((openId) => openId !== id) : prev;
+    });
   }, []);
 
   const handleDragEnd = useCallback(
@@ -92,22 +105,28 @@ export function FunnelStepAccordion({
       isDraggingRef.current = false;
       if (!over || active.id === over.id) {
         setLocalSteps(steps);
+        restoreDraggedOpenState();
         return;
       }
       const oldIndex = localSteps.findIndex((s) => s.id === active.id);
       const newIndex = localSteps.findIndex((s) => s.id === over.id);
-      if (oldIndex < 0 || newIndex < 0) return;
+      if (oldIndex < 0 || newIndex < 0) {
+        restoreDraggedOpenState();
+        return;
+      }
       const reordered = arrayMove(localSteps, oldIndex, newIndex);
       setLocalSteps(reordered);
       onReorder(reordered);
+      restoreDraggedOpenState();
     },
-    [localSteps, onReorder, steps],
+    [localSteps, onReorder, restoreDraggedOpenState, steps],
   );
 
   const handleDragCancel = useCallback(() => {
     isDraggingRef.current = false;
     setLocalSteps(steps);
-  }, [steps]);
+    restoreDraggedOpenState();
+  }, [restoreDraggedOpenState, steps]);
 
   return (
     <DndContext
@@ -122,7 +141,7 @@ export function FunnelStepAccordion({
         {(isDragging) => (
           <BAScrollContainer
             className={cn(
-              'px-3 [&_[data-slot^=ba-scroll-container-indicator-]]:bg-background',
+              'px-3 [&_[data-slot^=ba-scroll-container-indicator-]]:bg-card',
               className,
               isDragging &&
                 '[&_[data-slot^=ba-scroll-container-indicator-]]:pointer-events-none',

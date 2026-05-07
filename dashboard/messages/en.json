@@ -2440,6 +2440,9 @@
         "aria": {
           "deleteStep": "Delete step {index}",
           "toggleStep": "Toggle step {index}"
+        },
+        "tooltip": {
+          "deleteStep": "Delete this funnel step"
         }
       },
       "edit": {

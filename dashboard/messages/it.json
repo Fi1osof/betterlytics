@@ -2451,6 +2451,9 @@
         "aria": {
           "deleteStep": "Elimina passaggio {index}",
           "toggleStep": "Mostra/nascondi passaggio {index}"
+        },
+        "tooltip": {
+          "deleteStep": "Elimina questo passaggio del funnel"
         }
       },
       "edit": {
