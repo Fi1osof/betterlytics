@@ -137,7 +137,7 @@ export function CreateFunnelDialog({ triggerText, triggerVariant, disabled }: Cr
           previewStatus={previewStatus}
           previewRefetching={previewRefetching}
           hasAttemptedSubmit={hasAttemptedSubmit}
-          initialOpenIds={[funnelSteps[0]?.id].filter((id): id is string => Boolean(id))}
+          initialOpenId={funnelSteps[0]?.id}
           labels={{
             name: t('create.name'),
             namePlaceholder: t('create.namePlaceholder'),

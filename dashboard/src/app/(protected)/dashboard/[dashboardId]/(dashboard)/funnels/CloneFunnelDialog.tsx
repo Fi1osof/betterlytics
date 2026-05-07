@@ -130,7 +130,7 @@ export function CloneFunnelDialog({ funnel, disabled }: CloneFunnelDialogProps) 
           previewStatus={previewStatus}
           previewRefetching={previewRefetching}
           hasAttemptedSubmit={hasAttemptedSubmit}
-          initialOpenIds={[]}
+          initialOpenId={undefined}
           labels={{
             name: t('name'),
             namePlaceholder: t('namePlaceholder'),

@@ -1,0 +1,128 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+import { SaveIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { QueryFilterInputRow } from '@/components/filters/QueryFilterInputRow';
+import { SavedFiltersSection } from '@/components/filters/SavedFiltersSection';
+import { SaveQueryFilterDialog } from '@/components/filters/SaveQueryFilterDialog';
+import { DisabledTooltip } from '@/components/tooltip/DisabledTooltip';
+import { useSavedFiltersLimitReached } from '@/hooks/use-saved-filters';
+import { filterEmptyQueryFilters } from '@/utils/queryFilters';
+import { generateTempId } from '@/utils/temporaryId';
+import type { QueryFilter } from '@/entities/analytics/filter.entities';
+
+type FunnelStepFiltersEditorProps = {
+  filters: QueryFilter[];
+  onChange: (next: QueryFilter[]) => void;
+  globalPropertyKeys?: string[];
+};
+
+function createEmptyFilter(): QueryFilter {
+  return { id: generateTempId(), column: 'url', operator: '=', values: [] };
+}
+
+export function FunnelStepFiltersEditor({
+  filters,
+  onChange,
+  globalPropertyKeys,
+}: FunnelStepFiltersEditorProps) {
+  const t = useTranslations('components.filters');
+  const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
+  const [isSavedFiltersOpen, setIsSavedFiltersOpen] = useState(false);
+
+  const { data: isSavedFiltersLimitReached } = useSavedFiltersLimitReached();
+  const hasValidFilters = filterEmptyQueryFilters(filters).length > 0;
+
+  const handleUpdate = useCallback(
+    (next: QueryFilter) => {
+      onChange(filters.map((f) => (f.id === next.id ? next : f)));
+    },
+    [filters, onChange],
+  );
+
+  const handleAdd = useCallback(() => {
+    onChange([...filters, createEmptyFilter()]);
+  }, [filters, onChange]);
+
+  const handleRemove = useCallback(
+    (id: QueryFilter['id']) => {
+      // Preserve "at least one filter" — replace last with an empty filter row instead of removing.
+      if (filters.length <= 1) {
+        onChange([createEmptyFilter()]);
+      } else {
+        onChange(filters.filter((f) => f.id !== id));
+      }
+    },
+    [filters, onChange],
+  );
+
+  return (
+    <>
+      <div
+        className='grid max-h-[60vh] grid-cols-1 grid-rows-[minmax(3rem,1fr)_auto_auto] gap-2 overflow-hidden p-1 [&_[data-slot=scroll-area-scrollbar]]:!w-2'
+      >
+        <ScrollArea
+          className='h-full min-h-0'
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
+          <div className='space-y-1'>
+            {filters.map((filter) => (
+              <QueryFilterInputRow
+                key={filter.id}
+                filter={filter}
+                onFilterUpdate={handleUpdate}
+                requestRemoval={handleRemove}
+                globalPropertyKeys={globalPropertyKeys}
+              />
+            ))}
+          </div>
+        </ScrollArea>
+
+        <Separator />
+
+        <div className='flex items-center justify-between gap-2'>
+          <Button
+            className='h-8 cursor-pointer md:w-28'
+            onClick={handleAdd}
+            variant='outline'
+          >
+            {t('selector.addFilter')}
+          </Button>
+          <DisabledTooltip
+            disabled={Boolean(isSavedFiltersLimitReached)}
+            message={t('selector.savedFiltersLimitReached')}
+          >
+            {(isLimitDisabled) => (
+              <Button
+                className='h-8 cursor-pointer'
+                variant='ghost'
+                onClick={() => setIsSaveDialogOpen(true)}
+                disabled={!hasValidFilters || isLimitDisabled}
+              >
+                <SaveIcon className='h-4 w-4' />
+              </Button>
+            )}
+          </DisabledTooltip>
+        </div>
+
+        <SavedFiltersSection
+          onLoadFilter={onChange}
+          isOpen={isSavedFiltersOpen}
+          onOpenChange={setIsSavedFiltersOpen}
+        />
+      </div>
+
+      <SaveQueryFilterDialog
+        open={isSaveDialogOpen}
+        onOpenChange={setIsSaveDialogOpen}
+        filters={filters}
+      />
+    </>
+  );
+}

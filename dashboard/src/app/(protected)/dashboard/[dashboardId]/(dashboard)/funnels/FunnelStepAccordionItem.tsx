@@ -1,30 +1,21 @@
 'use client';
 
-import { memo, useCallback, useEffect, useState } from 'react';
-import { X, ChevronDown } from 'lucide-react';
-import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import { ChevronDown, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { memo, useCallback } from 'react';
 
-import { AccordionItem, AccordionContent } from '@/components/ui/accordion';
+import { FunnelStepFiltersEditor } from '@/app/(protected)/dashboard/[dashboardId]/(dashboard)/funnels/FunnelStepFiltersEditor';
+import { AccordionContent, AccordionItem } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { QueryFiltersSelectorContent } from '@/components/filters/QueryFiltersSelectorContent';
-import { useQueryFilters } from '@/hooks/use-query-filters';
+import type { QueryFilter } from '@/entities/analytics/filter.entities';
+import type { FunnelStep } from '@/entities/analytics/funnels.entities';
 import { cn } from '@/lib/utils';
 import { filterEmptyQueryFilters } from '@/utils/queryFilters';
-import { generateTempId } from '@/utils/temporaryId';
-import type { FunnelStep } from '@/entities/analytics/funnels.entities';
-import type { QueryFilter } from '@/entities/analytics/filter.entities';
-
-function createEmptyFilter(): QueryFilter {
-  return { id: generateTempId(), column: 'url', operator: '=', values: [] };
-}
-
-const initOrDefault = (filters: QueryFilter[]): QueryFilter[] =>
-  filters.length > 0 ? filters : [createEmptyFilter()];
 
 type FunnelStepAccordionItemProps = {
   step: FunnelStep;
@@ -59,24 +50,12 @@ function FunnelStepAccordionItemComponent({
   const sortable = useSortable({ id: step.id });
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = sortable;
 
-  const localQueryFilters = useQueryFilters(initOrDefault(step.filters));
-  useEffect(() => {
-    localQueryFilters.setQueryFilters(initOrDefault(step.filters));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step.filters]);
-  const [isSavedFiltersOpen, setIsSavedFiltersOpen] = useState(false);
-
-  const handleApply = useCallback(
-    (applied: QueryFilter[]) => {
-      onUpdate({ ...step, filters: applied });
+  const handleFiltersChange = useCallback(
+    (next: QueryFilter[]) => {
+      onUpdate({ ...step, filters: next });
     },
     [onUpdate, step],
   );
-
-  const handleCancel = useCallback(() => {
-    localQueryFilters.setQueryFilters(initOrDefault(step.filters));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step.filters]);
 
   return (
     <div
@@ -90,7 +69,7 @@ function FunnelStepAccordionItemComponent({
       <AccordionItem
         value={step.id}
         className={cn(
-          'group/item bg-card relative rounded-md border transition-colors',
+          'group/item bg-secondary/50 relative rounded-md border transition-colors',
           'data-[state=open]:border-primary/40',
           showFilterEmptyError && 'border-destructive/40',
         )}
@@ -116,7 +95,7 @@ function FunnelStepAccordionItemComponent({
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
                 placeholder={tFilters('namePlaceholder')}
-                className={cn('pointer-events-auto h-8 w-40 cursor-text', showNameError && 'border-destructive')}
+                className={cn('pointer-events-auto h-8 w-60 cursor-text', showNameError && 'border-destructive')}
               />
 
               <span aria-hidden className='h-full' />
@@ -165,14 +144,10 @@ function FunnelStepAccordionItemComponent({
           <X className='size-3' />
         </Button>
 
-        <AccordionContent className='bg-muted/10 border-t px-3 py-3 [&_[data-slot=scroll-area]]:max-h-[25vh]'>
-          <QueryFiltersSelectorContent
-            initialFilters={step.filters}
-            filters={localQueryFilters}
-            isSavedFiltersOpen={isSavedFiltersOpen}
-            setIsSavedFiltersOpen={setIsSavedFiltersOpen}
-            onApply={handleApply}
-            onCancel={handleCancel}
+        <AccordionContent className='bg-muted/10 border-t px-3 py-3'>
+          <FunnelStepFiltersEditor
+            filters={step.filters}
+            onChange={handleFiltersChange}
             globalPropertyKeys={globalPropertyKeys}
           />
         </AccordionContent>
@@ -181,4 +156,6 @@ function FunnelStepAccordionItemComponent({
   );
 }
 
-export const FunnelStepAccordionItem = memo(FunnelStepAccordionItemComponent);
+const FunnelStepAccordionItem = memo(FunnelStepAccordionItemComponent);
+FunnelStepAccordionItem.displayName = 'FunnelStepAccordionItem';
+export default FunnelStepAccordionItem;

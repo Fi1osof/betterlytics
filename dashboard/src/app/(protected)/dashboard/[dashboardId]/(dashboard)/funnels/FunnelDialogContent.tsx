@@ -3,19 +3,19 @@
 import { PlusIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import FunnelBarplot from '@/components/funnels/FunnelBarplot';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { useDashboardAuth } from '@/contexts/DashboardAuthProvider';
+import type { useFunnelDialog } from '@/hooks/use-funnel-dialog';
+import { useQueryState } from '@/hooks/use-query-state';
+import { cn } from '@/lib/utils';
 import { trpc } from '@/trpc/client';
 import { useBAQueryParams } from '@/trpc/hooks';
-import { useQueryState } from '@/hooks/use-query-state';
-import { useDashboardAuth } from '@/contexts/DashboardAuthProvider';
-import { cn } from '@/lib/utils';
-import type { useFunnelDialog } from '@/hooks/use-funnel-dialog';
 
-import { FunnelStepAccordion } from './FunnelStepAccordion';
+import { FunnelStepAccordion } from '@/app/(protected)/dashboard/[dashboardId]/(dashboard)/funnels/FunnelStepAccordion';
 
 type FunnelDialogContentProps = {
   metadata: ReturnType<typeof useFunnelDialog>['metadata'];
@@ -31,7 +31,7 @@ type FunnelDialogContentProps = {
   previewStatus: ReturnType<typeof useFunnelDialog>['previewStatus'];
   previewRefetching: ReturnType<typeof useFunnelDialog>['previewRefetching'];
   hasAttemptedSubmit: boolean;
-  initialOpenIds: string[];
+  initialOpenId: string | undefined;
   labels: {
     name: string;
     namePlaceholder?: string;
@@ -54,7 +54,7 @@ export function FunnelDialogContent({
   previewStatus,
   previewRefetching,
   hasAttemptedSubmit,
-  initialOpenIds,
+  initialOpenId,
   labels,
 }: FunnelDialogContentProps) {
   const t = useTranslations('components.funnels.preview');
@@ -106,7 +106,7 @@ export function FunnelDialogContent({
         <FunnelStepAccordion
           className='col-span-7 min-h-0'
           steps={funnelSteps}
-          initialOpenIds={initialOpenIds}
+          initialOpenId={initialOpenId}
           onReorder={setFunnelSteps}
           onUpdateStep={updateFunnelStep}
           onRemoveStep={removeFunnelStep}
@@ -114,7 +114,7 @@ export function FunnelDialogContent({
           hasAttemptedSubmit={hasAttemptedSubmit}
         />
         <FunnelBarplot
-          className='sticky top-0 col-span-5 self-start py-3'
+          className='sticky top-0 col-span-5 self-start py-3 min-h-[300px] [&_[data-slot=funnel-barplot-card]]:bg-secondary/50'
           funnel={funnelPreview}
           emptySteps={emptySteps}
           status={previewStatus}

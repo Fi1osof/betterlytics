@@ -6,7 +6,7 @@ function createEmptyStep(): FunnelStep {
   return {
     id: generateTempId(),
     name: '',
-    filters: [],
+    filters: [{ id: generateTempId(), column: 'url', operator: '=', values: [] }],
   };
 }
 

@@ -41,29 +41,30 @@ export default function FunnelBarplot({
 
   if (status === 'empty') {
     return (
-      <div
-        className={cn(
-          'bg-card flex min-h-[16rem] w-full flex-col items-center justify-center rounded-xl border border-dashed p-8 text-center',
-          className,
-        )}
-      >
-        <svg
-          className='text-muted-foreground/60 mb-3 size-12'
-          viewBox='0 0 24 24'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='1.4'
-          aria-hidden
-        >
-          <path d='M3 5h18l-7 9v6l-4-2v-4z' />
-        </svg>
-        <p className='text-muted-foreground text-sm'>{emptyMessage ?? tPreview('defineAtLeastTwoSteps')}</p>
+      <div className={cn('flex min-h-[16rem] flex-col', className)}>
+        <div className='bg-card flex w-full flex-1 flex-col items-center justify-center rounded-xl border border-dashed p-8 text-center'>
+          <svg
+            className='text-muted-foreground/60 mb-3 size-12'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='1.4'
+            aria-hidden
+          >
+            <path d='M3 5h18l-7 9v6l-4-2v-4z' />
+          </svg>
+          <p className='text-muted-foreground text-sm'>{emptyMessage ?? tPreview('defineAtLeastTwoSteps')}</p>
+        </div>
       </div>
     );
   }
 
   if (status === 'loading' || !funnel) {
-    return <FunnelChartSkeleton className={className} />;
+    return (
+      <div className={className}>
+        <FunnelChartSkeleton />
+      </div>
+    );
   }
 
   const hasEmptySteps = Boolean(emptySteps?.length);

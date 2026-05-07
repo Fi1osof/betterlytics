@@ -152,7 +152,7 @@ export function EditFunnelDialog({ funnel, disabled }: EditFunnelDialogProps) {
           previewStatus={previewStatus}
           previewRefetching={previewRefetching}
           hasAttemptedSubmit={hasAttemptedSubmit}
-          initialOpenIds={[]}
+          initialOpenId={undefined}
           labels={{
             name: t('edit.name'),
             strictMode: t('edit.strictMode'),
