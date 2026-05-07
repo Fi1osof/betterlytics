@@ -113,15 +113,14 @@ export function FunnelDialogContent({
           globalPropertyKeys={globalPropertyKeys}
           hasAttemptedSubmit={hasAttemptedSubmit}
         />
-        <div className='sticky top-0 col-span-5 self-start'>
-          <FunnelBarplot
-            funnel={funnelPreview}
-            emptySteps={emptySteps}
-            status={previewStatus}
-            refetching={previewRefetching}
-            emptyMessage={t('defineAtLeastTwoSteps')}
-          />
-        </div>
+        <FunnelBarplot
+          className='sticky top-0 col-span-5 self-start py-3'
+          funnel={funnelPreview}
+          emptySteps={emptySteps}
+          status={previewStatus}
+          refetching={previewRefetching}
+          emptyMessage={t('defineAtLeastTwoSteps')}
+        />
       </div>
     </div>
   );

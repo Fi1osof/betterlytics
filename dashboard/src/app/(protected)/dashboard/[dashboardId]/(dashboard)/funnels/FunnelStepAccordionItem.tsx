@@ -96,7 +96,7 @@ function FunnelStepAccordionItemComponent({
         )}
       >
         <AccordionPrimitive.Header className='relative flex'>
-          <div className='relative flex flex-1'>
+          <div className='relative flex flex-1 pl-2'>
             {/* Transparent trigger overlay — captures clicks for accordion toggling without
                 illegally nesting <input> inside <button>. Clicks fall through the visual row
                 (pointer-events-none) to this overlay, except where elements re-enable

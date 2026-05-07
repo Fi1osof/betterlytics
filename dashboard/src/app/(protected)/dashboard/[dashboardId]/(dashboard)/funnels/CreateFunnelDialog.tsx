@@ -118,7 +118,7 @@ export function CreateFunnelDialog({ triggerText, triggerVariant, disabled }: Cr
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className='bg-background flex max-h-[90dvh] min-h-[70dvh] w-[70dvw] !max-w-[1000px] flex-col'
+        className='bg-background flex max-h-[90dvh] min-h-[70dvh] w-[80dvw] !max-w-6xl flex-col'
       >
         <DialogHeader>
           <DialogTitle>{t('create.createFunnel')}</DialogTitle>
