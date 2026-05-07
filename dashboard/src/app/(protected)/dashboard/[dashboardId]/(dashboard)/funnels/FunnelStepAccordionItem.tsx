@@ -69,7 +69,7 @@ function FunnelStepAccordionItemComponent({
       <AccordionItem
         value={step.id}
         className={cn(
-          'group/item bg-secondary/50 relative rounded-md border transition-colors',
+          'group/item dark:bg-secondary/50 bg-card relative rounded-md border transition-colors',
           'data-[state=open]:border-primary/40',
           showFilterEmptyError && 'border-destructive/40',
         )}
@@ -144,7 +144,8 @@ function FunnelStepAccordionItemComponent({
           <X className='size-3' />
         </Button>
 
-        <AccordionContent className='bg-muted/10 border-t px-3 py-3'>
+        <AccordionContent className='bg-muted/10 border-t px-3 relative pb-1'>
+          <div className="w-0.5 h-full absolute left-0 bg-primary/60"></div>
           <FunnelStepFiltersEditor
             filters={step.filters}
             onChange={handleFiltersChange}

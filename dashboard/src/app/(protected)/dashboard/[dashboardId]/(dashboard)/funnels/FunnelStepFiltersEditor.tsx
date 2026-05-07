@@ -62,9 +62,9 @@ export function FunnelStepFiltersEditor({
   );
 
   return (
-    <>
+    <div className="py-1">
       <div
-        className='grid max-h-[60vh] grid-cols-1 grid-rows-[minmax(3rem,1fr)_auto_auto] gap-2 overflow-hidden p-1 [&_[data-slot=scroll-area-scrollbar]]:!w-2'
+        className='grid max-h-[45vh] grid-cols-1 grid-rows-[minmax(3rem,1fr)_auto_auto] gap-2 overflow-hidden p-1 [&_[data-slot=scroll-area-scrollbar]]:!w-2'
       >
         <ScrollArea
           className='h-full min-h-0'
@@ -110,8 +110,8 @@ export function FunnelStepFiltersEditor({
             )}
           </DisabledTooltip>
         </div>
-
         <SavedFiltersSection
+          className="[&_[data-slot=saved-filters-collapsible-content]]:grid-rows-[fit-content(20vh)]"
           onLoadFilter={onChange}
           isOpen={isSavedFiltersOpen}
           onOpenChange={setIsSavedFiltersOpen}
@@ -123,6 +123,6 @@ export function FunnelStepFiltersEditor({
         onOpenChange={setIsSaveDialogOpen}
         filters={filters}
       />
-    </>
+    </div>
   );
 }

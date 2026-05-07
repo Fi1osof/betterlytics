@@ -133,7 +133,7 @@ export function EditFunnelDialog({ funnel, disabled }: EditFunnelDialogProps) {
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className='bg-background flex max-h-[90dvh] min-h-[70dvh] w-[80dvw] !max-w-6xl flex-col'
+        className='bg-background flex max-h-[90dvh] min-h-[70dvh] w-[80dvw] !max-w-7xl flex-col'
       >
         <DialogHeader>
           <DialogTitle>{t('edit.title')}</DialogTitle>

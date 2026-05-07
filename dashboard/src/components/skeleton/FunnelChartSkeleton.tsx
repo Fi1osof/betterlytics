@@ -7,10 +7,12 @@ function FunnelStepSkeleton({
   barHeight,
   nextBarHeight,
   isLast,
+  fill,
 }: {
   barHeight: number;
   nextBarHeight?: number;
   isLast: boolean;
+  fill: boolean;
 }) {
   return (
     <div className={cn('flex w-50 shrink-0 flex-col', !isLast && 'border-border/50 border-r')}>
@@ -18,7 +20,7 @@ function FunnelStepSkeleton({
         <Skeleton className='h-2.5 w-10' />
         <Skeleton className='h-4 w-28' />
       </div>
-      <div className='flex h-40 pt-2'>
+      <div className={cn('flex pt-2', fill ? 'flex-1' : 'h-40')}>
         <div className='relative flex h-full w-25 flex-col justify-end'>
           <Skeleton className='w-full rounded-none' style={{ height: `${barHeight}%` }} />
         </div>
@@ -48,16 +50,29 @@ function FunnelStepSkeleton({
   );
 }
 
-export function FunnelChartSkeleton({ className }: { className?: string }) {
+export function FunnelChartSkeleton({
+  className,
+  fill = false,
+}: {
+  className?: string;
+  fill?: boolean;
+}) {
   return (
-    <div className={cn('bg-card w-full overflow-x-auto rounded-xl border shadow-sm', className)}>
-      <div className='flex'>
+    <div
+      className={cn(
+        'bg-card w-full overflow-x-auto rounded-xl border shadow-sm',
+        fill && 'flex flex-1 flex-col',
+        className,
+      )}
+    >
+      <div className={cn('flex', fill && 'flex-1')}>
         {SKELETON_BAR_HEIGHTS.map((height, i) => (
           <FunnelStepSkeleton
             key={i}
             barHeight={height}
             nextBarHeight={SKELETON_BAR_HEIGHTS[i + 1]}
             isLast={i === SKELETON_BAR_HEIGHTS.length - 1}
+            fill={fill}
           />
         ))}
       </div>

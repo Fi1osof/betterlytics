@@ -114,12 +114,13 @@ export function FunnelDialogContent({
           hasAttemptedSubmit={hasAttemptedSubmit}
         />
         <FunnelBarplot
-          className='sticky top-0 col-span-5 self-start py-3 min-h-[300px] [&_[data-slot=funnel-barplot-card]]:bg-secondary/50'
+          className='col-span-5 py-3 min-h-[300px] [&_[data-slot=funnel-barplot-card]]:bg-secondary/50'
           funnel={funnelPreview}
           emptySteps={emptySteps}
           status={previewStatus}
           refetching={previewRefetching}
           emptyMessage={t('defineAtLeastTwoSteps')}
+          fill
         />
       </div>
     </div>

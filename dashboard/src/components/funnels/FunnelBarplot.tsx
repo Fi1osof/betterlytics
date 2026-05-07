@@ -24,6 +24,7 @@ type FunnelBarplotProps = {
   status?: FunnelBarplotStatus;
   refetching?: boolean;
   emptyMessage?: string;
+  fill?: boolean;
   className?: string;
 };
 
@@ -33,6 +34,7 @@ export default function FunnelBarplot({
   status = 'data',
   refetching = false,
   emptyMessage,
+  fill = false,
   className,
 }: FunnelBarplotProps) {
   const locale = useLocale();
@@ -41,7 +43,7 @@ export default function FunnelBarplot({
 
   if (status === 'empty') {
     return (
-      <div className={cn('flex min-h-[16rem] flex-col', className)}>
+      <div className={cn('flex min-h-[16rem] flex-col', fill && 'h-full', className)}>
         <div className='bg-card flex w-full flex-1 flex-col items-center justify-center rounded-xl border border-dashed p-8 text-center'>
           <svg
             className='text-muted-foreground/60 mb-3 size-12'
@@ -61,15 +63,15 @@ export default function FunnelBarplot({
 
   if (status === 'loading' || !funnel) {
     return (
-      <div className={className}>
-        <FunnelChartSkeleton />
+      <div className={cn(fill && 'flex h-full flex-col', className)}>
+        <FunnelChartSkeleton fill={fill} />
       </div>
     );
   }
 
   const hasEmptySteps = Boolean(emptySteps?.length);
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('relative', fill && 'flex h-full flex-col', className)}>
       {refetching && (
         <div className='pointer-events-none absolute inset-0 z-10 flex items-center justify-center'>
           <Spinner />
@@ -78,12 +80,20 @@ export default function FunnelBarplot({
       <div
         className={cn(
           'bg-card w-full overflow-x-auto rounded-xl border shadow-sm transition-opacity',
+          fill && 'flex flex-1 flex-col',
           refetching && 'pointer-events-none opacity-60',
         )}
       >
-        <div className='group/steps relative flex w-fit flex-col sm:flex-row'>
+        <div className={cn('group/steps relative flex w-fit flex-col sm:flex-row', fill && 'sm:flex-1')}>
           {funnel.steps.map((step, i) => (
-            <FunnelStep key={i} step={step} index={i} funnel={funnel} hasEmptySteps={hasEmptySteps} />
+            <FunnelStep
+              key={i}
+              step={step}
+              index={i}
+              funnel={funnel}
+              hasEmptySteps={hasEmptySteps}
+              fill={fill}
+            />
           ))}
           {emptySteps?.map((step, i) => (
             <div
@@ -105,7 +115,8 @@ export default function FunnelBarplot({
               </div>
               <div
                 className={cn(
-                  'hidden h-40 w-full pt-2 sm:flex',
+                  'hidden w-full pt-2 sm:flex',
+                  fill ? 'sm:flex-1' : 'h-40',
                   i === funnel.steps.length - 1 &&
                     'dark:border-muted/40 border-muted-foreground/10 border-r-2 border-dashed',
                 )}
@@ -141,11 +152,13 @@ function FunnelStep({
   index,
   funnel,
   hasEmptySteps,
+  fill,
 }: {
   step: PresentedFunnel['steps'][number];
   index: number;
   funnel: PresentedFunnel;
   hasEmptySteps: boolean;
+  fill: boolean;
 }) {
   const locale = useLocale();
   const tFilters = useTranslations('components.filters');
@@ -169,7 +182,8 @@ function FunnelStep({
           </div>
           <div
             className={cn(
-              'hidden h-40 w-full pt-2 sm:flex',
+              'hidden w-full pt-2 sm:flex',
+              fill ? 'sm:flex-1' : 'h-40',
               index === funnel.steps.length - 1 &&
                 'dark:border-muted/40 border-muted-foreground/10 border-r-2 border-dashed',
             )}

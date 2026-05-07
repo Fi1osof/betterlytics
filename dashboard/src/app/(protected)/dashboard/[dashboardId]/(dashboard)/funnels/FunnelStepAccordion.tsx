@@ -146,10 +146,11 @@ export function FunnelStepAccordion({
         {(isDragging) => (
           <BAScrollContainer
             className={cn(
-              'px-3 [&_[data-slot^=ba-scroll-container-indicator-]]:bg-card',
+              '[&_[data-slot^=ba-scroll-container-indicator-]]:dark:bg-secondary/50',
+              '[&_[data-slot^=ba-scroll-container-indicator-]]:bg-card',
+              '[&_[data-slot^=ba-scroll-container-indicator-]]:z-20',
               className,
-              isDragging &&
-                '[&_[data-slot^=ba-scroll-container-indicator-]]:pointer-events-none',
+              isDragging && '[&_[data-slot^=ba-scroll-container-indicator-]]:pointer-events-none',
             )}
           >
             <SortableContext items={localSteps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
@@ -158,7 +159,7 @@ export function FunnelStepAccordion({
                 collapsible
                 value={openStepId ?? ''}
                 onValueChange={(value) => setOpenStepId(value || undefined)}
-                className='flex flex-col gap-3 py-3'
+                className='flex flex-col gap-3 px-3 py-3'
               >
                 {localSteps.map((step, index) => (
                   <FunnelStepAccordionItem
