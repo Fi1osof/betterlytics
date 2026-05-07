@@ -104,7 +104,7 @@ export function FunnelDialogContent({
 
       <div className='grid min-h-0 flex-1 grid-cols-12 gap-6 overflow-hidden'>
         <FunnelStepAccordion
-          className='col-span-7 min-h-0'
+          className='col-span-12 min-h-0 lg:col-span-7'
           steps={funnelSteps}
           initialOpenId={initialOpenId}
           onReorder={setFunnelSteps}
@@ -114,7 +114,7 @@ export function FunnelDialogContent({
           hasAttemptedSubmit={hasAttemptedSubmit}
         />
         <FunnelBarplot
-          className='col-span-5 py-3 min-h-[300px] [&_[data-slot=funnel-barplot-card]]:bg-secondary/50'
+          className='hidden py-3 min-h-[300px] lg:flex lg:col-span-5 [&_[data-slot=funnel-barplot-card]]:bg-secondary/50'
           funnel={funnelPreview}
           emptySteps={emptySteps}
           status={previewStatus}

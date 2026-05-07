@@ -111,7 +111,7 @@ export function CloneFunnelDialog({ funnel, disabled }: CloneFunnelDialogProps) 
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className='bg-background flex max-h-[90dvh] min-h-[70dvh] w-[80dvw] flex-col !max-w-7xl'
+        className='bg-background flex flex-col w-screen h-dvh max-w-none rounded-none border-0 sm:w-[80dvw] sm:h-auto sm:max-h-[90dvh] sm:min-h-[70dvh] sm:!max-w-7xl sm:rounded-lg sm:border'
       >
         <DialogHeader>
           <DialogTitle>{t('title')}</DialogTitle>
